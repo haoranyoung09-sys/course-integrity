@@ -169,19 +169,11 @@ fn render_file(
             );
         }
     }
-<<<<<<< Updated upstream
-    render_artifacts(out, file);
-    render_ai(out, file);
-    out.push_str("<section><h3>How to read the counts</h3><ul>");
-    for note in &file.notes {
-        out.push_str("<li>");
-        out.push_str(&escape(note));
-        out.push_str("</li>");
-=======
     out.push_str("</div>\n");
 
     out.push_str("<nav class=\"jump\" aria-label=\"Sections\">");
     jump_link(out, &format!("#{prefix}-overlap"), "Local overlap");
+    jump_link(out, &format!("#{prefix}-classifier"), "Local classifier");
     jump_link(out, &format!("#{prefix}-surface"), "Writing surface");
     jump_link(out, &format!("#{prefix}-repetition"), "Repetition");
     jump_link(out, &format!("#{prefix}-artifacts"), "Hidden characters");
@@ -189,11 +181,11 @@ fn render_file(
     jump_link(out, &format!("#{prefix}-method"), "Method &amp; limits");
     if multi_file {
         jump_link(out, "#top", "All files");
->>>>>>> Stashed changes
     }
     out.push_str("</nav></header>\n");
 
     render_corpus(out, &prefix, file);
+    render_ai(out, &prefix, file);
 
     out.push_str(&format!(
         "<section id=\"{prefix}-surface\"><h3>Writing surface</h3><dl>"
@@ -470,10 +462,11 @@ fn render_artifacts(out: &mut String, prefix: &str, file: &crate::report::FileRe
     out.push_str("</ul></details></section>\n");
 }
 
-<<<<<<< Updated upstream
-fn render_ai(out: &mut String, file: &crate::report::FileReview) {
+fn render_ai(out: &mut String, prefix: &str, file: &crate::report::FileReview) {
     let ai = &file.ai_classifier;
-    out.push_str("<section><h3>Optional local classifier</h3>");
+    out.push_str(&format!(
+        "<section id=\"{prefix}-classifier\"><h3>Optional local classifier</h3>"
+    ));
     out.push_str("<p class=\"quiet\">");
     out.push_str(&escape(&format!("Status: {}.", ai.status)));
     if let Some(reason) = &ai.reason {
@@ -530,14 +523,10 @@ fn render_ai(out: &mut String, file: &crate::report::FileReview) {
     out.push_str("</p></section>\n");
 }
 
-fn render_corpus(out: &mut String, file: &crate::report::FileReview) {
-    out.push_str("<section><h3>Local overlap</h3>");
-=======
 fn render_corpus(out: &mut String, prefix: &str, file: &crate::report::FileReview) {
     out.push_str(&format!(
         "<section id=\"{prefix}-overlap\"><h3>Local overlap</h3>"
     ));
->>>>>>> Stashed changes
     let Some(corpus) = &file.corpus else {
         out.push_str("<p class=\"quiet\">No local corpus was queried. Overlap was not checked.</p></section>\n");
         return;
